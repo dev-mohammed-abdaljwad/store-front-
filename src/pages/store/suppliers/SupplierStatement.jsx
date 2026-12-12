@@ -280,6 +280,13 @@ export default function SupplierStatement() {
 
   const columns = [
     {
+      key: 'referenceType',
+      label: 'النوع',
+      render: (value) => (
+        <span className="font-medium text-slate-700">{getTypeLabel(value)}</span>
+      ),
+    },
+    {
       key: 'date',
       label: 'التاريخ',
       render: (value, row) => {
@@ -304,29 +311,25 @@ export default function SupplierStatement() {
       key: 'reference_number',
       label: 'الرقم',
       render: (_, row) => {
-        return row.isPaymentRow 
+        return row.isPaymentRow
           ? (row.paymentNumber || row.referenceId || '—')
           : (row.invoiceNumber || row.referenceId || '—');
       },
     },
     {
-      key: 'description',
-      label: 'البيان',
-    },
-    {
       key: 'debit',
-      label: 'مدين',
-      render: (value) => formatCurrency(value),
+      label: 'سداد',
+      render: (value) => (toNumber(value) > 0 ? <span className="font-mono">{formatCurrency(value)}</span> : '—'),
     },
     {
       key: 'credit',
-      label: 'دائن',
-      render: (value) => formatCurrency(value),
+      label: 'شراء',
+      render: (value) => (toNumber(value) > 0 ? <span className="font-mono">{formatCurrency(value)}</span> : '—'),
     },
     {
       key: 'balance',
       label: 'الرصيد',
-      render: (value) => <span className={`font-semibold ${getBalanceColor(value)}`}>{formatCurrency(value)}</span>,
+      render: (value) => <span className={`font-mono font-semibold ${getBalanceColor(value)}`}>{formatCurrency(value)}</span>,
     },
     {
       key: 'invoice_action',
@@ -554,8 +557,8 @@ export default function SupplierStatement() {
               <th style={{ width: '12%' }}>النوع</th>
               <th style={{ width: '12%' }}>التاريخ</th>
               <th className="col-num" style={{ width: '8%' }}>الرقم</th>
-              <th className="col-debit" style={{ width: '15%' }}>مدين</th>
-              <th className="col-credit" style={{ width: '15%' }}>دائن</th>
+              <th className="col-debit" style={{ width: '15%' }}>سداد</th>
+              <th className="col-credit" style={{ width: '15%' }}>شراء</th>
               <th className="col-balance" style={{ width: '15%' }}>الرصيد</th>
             </tr>
           </thead>
@@ -700,11 +703,11 @@ export default function SupplierStatement() {
       />
 
       <div className="screen-only rounded-xl border border-border bg-white p-4 text-sm">
-        <div className="flex flex-wrap items-center gap-4">
-          <span>الإجمالي مدين: {formatCurrency(totals.debit)}</span>
-          <span>الإجمالي دائن: {formatCurrency(totals.credit)}</span>
+        <div className="flex flex-wrap items-center gap-6">
+          <span>إجمالي السداد: <strong className="font-mono">{formatCurrency(totals.debit)}</strong></span>
+          <span>إجمالي الشراء: <strong className="font-mono">{formatCurrency(totals.credit)}</strong></span>
           <span className={`font-semibold ${getBalanceColor(totals.closing)}`}>
-            الرصيد الختامي: {formatCurrency(totals.closing)}
+            الرصيد الختامي: <span className="font-mono">{formatCurrency(totals.closing)}</span>
           </span>
         </div>
       </div>
