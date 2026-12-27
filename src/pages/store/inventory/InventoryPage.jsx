@@ -154,7 +154,7 @@ export default function InventoryPage() {
   const filteredCostValue = filtered.reduce((sum, item) => sum + item.purchase_price * item.current_stock, 0);
   const filteredSaleValue = filtered.reduce((sum, item) => sum + item.sale_price * item.current_stock, 0);
 
-  const lastUpdateText = new Date().toLocaleDateString('ar-EG', {
+  const lastUpdateText = new Date().toLocaleDateString('ar-EG-u-nu-latn', {
     weekday: 'long',
     year: 'numeric',
     month: 'long',
@@ -260,9 +260,9 @@ export default function InventoryPage() {
       />
 
       <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4 no-print">
-        <StatsCard title="إجمالي الأصناف" value={totalVariants.toLocaleString('ar-EG')} icon={Package} color="blue" />
-        <StatsCard title="مخزون منخفض" value={lowStock.toLocaleString('ar-EG')} icon={AlertTriangle} color="amber" />
-        <StatsCard title="نافد" value={outOfStock.toLocaleString('ar-EG')} icon={XCircle} color="red" />
+        <StatsCard title="إجمالي الأصناف" value={totalVariants.toLocaleString('en-US')} icon={Package} color="blue" />
+        <StatsCard title="مخزون منخفض" value={lowStock.toLocaleString('en-US')} icon={AlertTriangle} color="amber" />
+        <StatsCard title="نافد" value={outOfStock.toLocaleString('en-US')} icon={XCircle} color="red" />
         <StatsCard
           title="قيمة المخزن"
           value={formatCurrency(totalValueCost)}
@@ -276,7 +276,7 @@ export default function InventoryPage() {
         <div className="mb-4 rounded-xl border-2 border-amber-300 bg-amber-50 p-4 no-print">
           <div className="mb-3 flex items-center gap-2">
             <AlertTriangle className="h-5 w-5 text-amber-600" />
-            <h3 className="font-bold text-amber-800">تنبيه: يوجد عجز في {deficitItems.length.toLocaleString('ar-EG')} منتج</h3>
+            <h3 className="font-bold text-amber-800">تنبيه: يوجد عجز في {deficitItems.length.toLocaleString('en-US')} منتج</h3>
           </div>
 
           {/* Desktop Deficits Table */}
@@ -295,7 +295,7 @@ export default function InventoryPage() {
                   <tr key={item.variant_id || index} className="border-b border-amber-200 last:border-0">
                     <td className="py-2 font-medium text-amber-900">{item.product_name}</td>
                     <td className="py-2 text-amber-700">{item.variant_name}</td>
-                    <td className="py-2 font-mono font-bold text-red-600">{item.deficit.toLocaleString('ar-EG')} قطعة</td>
+                    <td className="py-2 font-mono font-bold text-red-600">{item.deficit.toLocaleString('en-US')} قطعة</td>
                     <td className="py-2">
                       <Link
                         to="/store/purchase-invoices/create"
@@ -316,7 +316,7 @@ export default function InventoryPage() {
               <div key={item.variant_id || index} className="rounded-lg border border-amber-200 bg-white p-3 space-y-1">
                 <div className="font-medium text-amber-900">{item.product_name} — <span className="text-amber-700">{item.variant_name}</span></div>
                 <div className="flex justify-between items-center">
-                  <span className="font-mono font-bold text-red-600">عجز: {item.deficit.toLocaleString('ar-EG')} قطعة</span>
+                  <span className="font-mono font-bold text-red-600">عجز: {item.deficit.toLocaleString('en-US')} قطعة</span>
                   <Link
                     to="/store/purchase-invoices/create"
                     className="text-xs text-amber-700 underline hover:text-amber-900"
@@ -422,7 +422,7 @@ export default function InventoryPage() {
                     <td className="px-4 py-3 text-text-muted">{item.category}</td>
                     <td className="px-4 py-3 font-mono text-text">{formatCurrency(item.purchase_price)}</td>
                     <td className="px-4 py-3 font-mono text-text">{formatCurrency(item.sale_price)}</td>
-                    <td className="px-4 py-3 font-mono font-bold text-text">{item.current_stock.toLocaleString('ar-EG')}</td>
+                    <td className="px-4 py-3 font-mono font-bold text-text">{item.current_stock.toLocaleString('en-US')}</td>
                     <td className="px-4 py-3 font-mono text-text-muted">{formatCurrency(item.purchase_price * item.current_stock)}</td>
                     <td className="px-4 py-3">
                       <span className={`inline-flex items-center gap-1 rounded-full px-2 py-1 text-xs font-medium ${getStatusBadge(item.status)}`}>
@@ -440,7 +440,7 @@ export default function InventoryPage() {
                 <td colSpan={7} className="px-4 py-3 text-sm font-medium text-text-muted">
                   {filtered.length} صنف
                 </td>
-                <td className="px-4 py-3 font-mono font-bold text-text">{filteredTotalQty.toLocaleString('ar-EG')}</td>
+                <td className="px-4 py-3 font-mono font-bold text-text">{filteredTotalQty.toLocaleString('en-US')}</td>
                 <td className="px-4 py-3 font-mono font-bold text-primary">{formatCurrency(filteredCostValue)}</td>
                 <td />
               </tr>
@@ -474,7 +474,7 @@ export default function InventoryPage() {
                     </div>
 
                     <div className="grid grid-cols-2 gap-2 text-sm pt-1 border-t border-slate-100">
-                      <div><span className="text-[11px] text-text-muted">الكمية</span><p className="font-mono font-bold text-text">{item.current_stock.toLocaleString('ar-EG')}</p></div>
+                      <div><span className="text-[11px] text-text-muted">الكمية</span><p className="font-mono font-bold text-text">{item.current_stock.toLocaleString('en-US')}</p></div>
                       <div><span className="text-[11px] text-text-muted">قيمة المخزن</span><p className="font-mono text-text-muted">{formatCurrency(item.purchase_price * item.current_stock)}</p></div>
                       <div><span className="text-[11px] text-text-muted">سعر الشراء</span><p className="font-mono text-text">{formatCurrency(item.purchase_price)}</p></div>
                       <div><span className="text-[11px] text-text-muted">سعر البيع</span><p className="font-mono text-text">{formatCurrency(item.sale_price)}</p></div>
@@ -484,7 +484,7 @@ export default function InventoryPage() {
               })}
 
               <div className="p-4 bg-slate-50 flex flex-wrap items-center justify-between gap-2 text-sm">
-                <span className="text-text-muted">{filtered.length} صنف — الكمية: <span className="font-mono font-bold text-text">{filteredTotalQty.toLocaleString('ar-EG')}</span></span>
+                <span className="text-text-muted">{filtered.length} صنف — الكمية: <span className="font-mono font-bold text-text">{filteredTotalQty.toLocaleString('en-US')}</span></span>
                 <span className="font-mono font-bold text-primary">{formatCurrency(filteredCostValue)}</span>
               </div>
             </>

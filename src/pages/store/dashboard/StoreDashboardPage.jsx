@@ -119,7 +119,7 @@ const formatAbbrev = (value) => {
   const amount = toNumber(value);
   if (Math.abs(amount) >= 1000000) return `${(amount / 1000000).toFixed(1)}m`;
   if (Math.abs(amount) >= 1000) return `${(amount / 1000).toFixed(0)}k`;
-  return amount.toLocaleString('ar-EG');
+  return amount.toLocaleString('en-US');
 };
 
 const sumConfirmedInvoices = (invoices) =>
@@ -452,7 +452,7 @@ function InvoicesPanelSection({
       {!isLoading && (
         <div className="mb-3 flex items-center justify-between rounded-lg bg-bg px-3 py-2 text-sm">
           <span className="text-text-muted">
-            {invoices.length.toLocaleString('ar-EG')} فاتورة
+            {invoices.length.toLocaleString('en-US')} فاتورة
           </span>
           <span className={`font-bold ${totalColor}`}>{formatCurrency(totalAmount)}</span>
         </div>
@@ -563,13 +563,13 @@ export default function StoreDashboardPage() {
 
   // ── Derived values ─────────────────────────────────────────────────────────
   const greetingDate = useMemo(
-    () => new Date().toLocaleDateString('ar-EG', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }),
+    () => new Date().toLocaleDateString('ar-EG-u-nu-latn', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }),
     []
   );
 
   const greetingLabel = new Date().getHours() < 12 ? 'صباح الخير' : 'مساء الخير';
   const displayName = user?.name || user?.store?.name || 'صاحب المتجر';
-  const monthName = new Date().toLocaleDateString('ar-EG', { month: 'long' });
+  const monthName = new Date().toLocaleDateString('ar-EG-u-nu-latn', { month: 'long' });
 
   const cashPayload = extractPayload(cashQ.data);
   const cashBalance = toNumber(cashPayload?.current_balance ?? cashPayload?.balance);
@@ -721,7 +721,7 @@ export default function StoreDashboardPage() {
             />
             <StatsMiniCard
               title="فواتير اليوم"
-              value={todayInvoicesCount.toLocaleString('ar-EG')}
+              value={todayInvoicesCount.toLocaleString('en-US')}
               icon={FileText}
               colorClass="bg-violet-600"
             />
@@ -734,13 +734,13 @@ export default function StoreDashboardPage() {
             <StatsMiniCard
               title="تحصيلات اليوم"
               value={formatCurrency(paymentsTodayTotal)}
-              subtitle={paymentsTodayQ.isLoading ? '...' : `${paymentsToday.length.toLocaleString('ar-EG')} عملية`}
+              subtitle={paymentsTodayQ.isLoading ? '...' : `${paymentsToday.length.toLocaleString('en-US')} عملية`}
               icon={Wallet}
               colorClass="bg-teal-600"
             />
             <StatsMiniCard
               title="عملاء بديون"
-              value={debtCustomersCount.toLocaleString('ar-EG')}
+              value={debtCustomersCount.toLocaleString('en-US')}
               subtitle={`إجمالي ${formatCurrency(totalDebtAmount)}`}
               icon={Users}
               colorClass="bg-red-600"
@@ -763,7 +763,7 @@ export default function StoreDashboardPage() {
           ) : (
             <div className="mt-2">
               <p className="text-2xl font-bold text-teal-700">{formatCurrency(paymentsTodayTotal)}</p>
-              <p className="text-xs text-text-muted mt-1">{paymentsToday.length.toLocaleString('ar-EG')} عملية تحصيل</p>
+              <p className="text-xs text-text-muted mt-1">{paymentsToday.length.toLocaleString('en-US')} عملية تحصيل</p>
             </div>
           )}
         </div>
@@ -780,7 +780,7 @@ export default function StoreDashboardPage() {
           ) : (
             <div className="mt-2">
               <p className="text-2xl font-bold text-teal-600">{formatCurrency(payments7Total)}</p>
-              <p className="text-xs text-text-muted mt-1">{payments7.length.toLocaleString('ar-EG')} عملية تحصيل</p>
+              <p className="text-xs text-text-muted mt-1">{payments7.length.toLocaleString('en-US')} عملية تحصيل</p>
             </div>
           )}
         </div>
@@ -797,7 +797,7 @@ export default function StoreDashboardPage() {
           ) : (
             <div className="mt-2">
               <p className="text-2xl font-bold text-red-700">{formatCurrency(totalDebtAmount)}</p>
-              <p className="text-xs text-text-muted mt-1">{debtCustomersCount.toLocaleString('ar-EG')} عميل لديه دين</p>
+              <p className="text-xs text-text-muted mt-1">{debtCustomersCount.toLocaleString('en-US')} عميل لديه دين</p>
             </div>
           )}
         </div>
@@ -1007,14 +1007,14 @@ export default function StoreDashboardPage() {
                 ? lowStockRows.map((row) => (
                   <div key={row.id} className="grid grid-cols-12 items-center rounded-lg border border-border px-3 py-2">
                     <p className="col-span-6 truncate text-text">{row.productLabel}</p>
-                    <p className="col-span-3 text-center font-bold text-red-600">{row.available.toLocaleString('ar-EG')}</p>
-                    <p className="col-span-3 text-left text-text-muted">{row.limit.toLocaleString('ar-EG')}</p>
+                    <p className="col-span-3 text-center font-bold text-red-600">{row.available.toLocaleString('en-US')}</p>
+                    <p className="col-span-3 text-left text-text-muted">{row.limit.toLocaleString('en-US')}</p>
                   </div>
                 ))
                 : deficitRows.map((row) => (
                   <div key={row.id} className="grid grid-cols-12 items-center rounded-lg border border-red-200 bg-red-50 px-3 py-2">
                     <p className="col-span-8 truncate text-text">{row.productLabel}</p>
-                    <p className="col-span-4 text-left font-bold text-red-700">عجز {row.deficit.toLocaleString('ar-EG')}</p>
+                    <p className="col-span-4 text-left font-bold text-red-700">عجز {row.deficit.toLocaleString('en-US')}</p>
                   </div>
                 ))}
             </div>

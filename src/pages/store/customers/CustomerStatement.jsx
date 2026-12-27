@@ -24,7 +24,7 @@ const getTypeLabel = (referenceType) => getReferenceTypeLabel(referenceType, { c
 
 const formatNumber = (num) => {
   if (!num || num === 0) return '';
-  return new Intl.NumberFormat('ar-EG', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Math.abs(num));
+  return new Intl.NumberFormat('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(Math.abs(num));
 };
 
 const toNumber = (value, fallback = 0) => {
@@ -557,7 +557,7 @@ export default function CustomerStatement() {
     {
       key: 'quantity',
       label: 'الكمية',
-      render: (_, row) => Number(row?.quantity ?? row?.qty ?? row?.received_quantity ?? 0).toLocaleString('ar-EG'),
+      render: (_, row) => Number(row?.quantity ?? row?.qty ?? row?.received_quantity ?? 0).toLocaleString('en-US'),
     },
     {
       key: 'unit_price',

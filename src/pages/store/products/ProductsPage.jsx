@@ -147,12 +147,12 @@ function VariantBadge({ variant, onEdit, onDelete }) {
       : 'bg-emerald-500';
 
   const unitsPerPack = toNumber(variant?.units_per_pack);
-  const unitsPerPackText = unitsPerPack > 0 ? ` | معامل التحويل: ${unitsPerPack.toLocaleString('ar-EG')}` : '';
-  const tooltipText = `سعر الشراء: ${toNumber(variant?.purchase_price).toLocaleString('ar-EG')} | سعر البيع: ${toNumber(variant?.sale_price).toLocaleString('ar-EG')}${unitsPerPackText}`;
+  const unitsPerPackText = unitsPerPack > 0 ? ` | معامل التحويل: ${unitsPerPack.toLocaleString('en-US')}` : '';
+  const tooltipText = `سعر الشراء: ${toNumber(variant?.purchase_price).toLocaleString('en-US')} | سعر البيع: ${toNumber(variant?.sale_price).toLocaleString('en-US')}${unitsPerPackText}`;
 
   const stockDisplay = unitsPerPack > 0
-    ? `×${stock.toLocaleString('ar-EG')} (${(stock * unitsPerPack).toLocaleString('ar-EG')} قطعة)`
-    : `×${stock.toLocaleString('ar-EG')}`;
+    ? `×${stock.toLocaleString('en-US')} (${(stock * unitsPerPack).toLocaleString('en-US')} قطعة)`
+    : `×${stock.toLocaleString('en-US')}`;
 
   return (
     <div className="relative">
@@ -220,7 +220,7 @@ function ProductRow({
 
   return (
     <tr className="group border-b border-border last:border-0 hover:bg-slate-50/50">
-      <td className="px-4 py-3 text-xs text-text-muted">{rowNumber.toLocaleString('ar-EG')}</td>
+      <td className="px-4 py-3 text-xs text-text-muted">{rowNumber.toLocaleString('en-US')}</td>
 
       <td className="px-4 py-3">
         <div className="flex items-center gap-2">
@@ -658,7 +658,7 @@ export default function ProductsPage() {
                   <div key={product.id} className="p-4 space-y-3 bg-white">
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <span className="text-[11px] text-text-muted">#{rowNumber.toLocaleString('ar-EG')}</span>
+                        <span className="text-[11px] text-text-muted">#{rowNumber.toLocaleString('en-US')}</span>
                         <div className="flex items-center gap-2 flex-wrap mt-0.5">
                           <h3 className="font-bold text-text text-base">{product?.name || '—'}</h3>
                           <ProductTypeBadge type={product?.product_type} />

@@ -148,7 +148,7 @@ export default function AdminDashboard() {
 
   const dateStr = useMemo(
     () =>
-      new Date().toLocaleDateString('ar-EG', {
+      new Date().toLocaleDateString('ar-EG-u-nu-latn', {
         weekday: 'long',
         year: 'numeric',
         month: 'long',

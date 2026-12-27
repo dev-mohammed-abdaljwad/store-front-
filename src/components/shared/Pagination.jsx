@@ -44,8 +44,8 @@ export default function Pagination({
   return (
     <div className="mt-4 flex flex-col items-center gap-3">
       <p className="text-sm text-gray-500">
-        عرض {from.toLocaleString('ar-EG')} إلى {to.toLocaleString('ar-EG')} من أصل{' '}
-        <span className="font-bold text-gray-700">{safeTotal.toLocaleString('ar-EG')}</span> {itemLabel}
+        عرض {from.toLocaleString('en-US')} إلى {to.toLocaleString('en-US')} من أصل{' '}
+        <span className="font-bold text-gray-700">{safeTotal.toLocaleString('en-US')}</span> {itemLabel}
       </p>
 
       <div className={`flex flex-row-reverse items-center gap-1 ${isLoading ? 'pointer-events-none opacity-50' : ''}`}>

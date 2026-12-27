@@ -52,9 +52,9 @@ export default function PaginationControls({
       {/* Top row on mobile: range summary + per-page selector */}
       <div className="flex w-full items-center justify-between gap-2 sm:w-auto sm:justify-start sm:gap-3">
         <div className="text-xs text-text-muted sm:text-sm">
-          عرض <span className="font-semibold text-text">{start.toLocaleString('ar-EG')}</span> -{' '}
-          <span className="font-semibold text-text">{end.toLocaleString('ar-EG')}</span> من{' '}
-          <span className="font-semibold text-text">{safeTotal.toLocaleString('ar-EG')}</span>
+          عرض <span className="font-semibold text-text">{start.toLocaleString('en-US')}</span> -{' '}
+          <span className="font-semibold text-text">{end.toLocaleString('en-US')}</span> من{' '}
+          <span className="font-semibold text-text">{safeTotal.toLocaleString('en-US')}</span>
         </div>
 
         <select
@@ -101,7 +101,7 @@ export default function PaginationControls({
 
           {/* Mobile: compact page indicator */}
           <span className="min-w-[80px] text-center text-xs font-semibold text-text sm:hidden">
-            {safePage.toLocaleString('ar-EG')} / {safeLastPage.toLocaleString('ar-EG')}
+            {safePage.toLocaleString('en-US')} / {safeLastPage.toLocaleString('en-US')}
           </span>
 
           {/* Tablet/Desktop: numbered page pills */}
@@ -124,7 +124,7 @@ export default function PaginationControls({
                       : 'border-border bg-white text-text hover:border-primary hover:text-primary'
                   )}
                 >
-                  {item.toLocaleString('ar-EG')}
+                  {item.toLocaleString('en-US')}
                 </button>
               )
             )}

@@ -175,7 +175,7 @@ export default function ManufacturingPage() {
                       {o.order_number || `#${o.id}`}
                     </td>
                     <td style={{ padding: '12px 14px', color: 'var(--text-secondary)' }}>
-                      {o.order_date ? new Date(o.order_date).toLocaleDateString('ar-EG') : '—'}
+                      {o.order_date ? new Date(o.order_date).toLocaleDateString('ar-EG-u-nu-latn') : '—'}
                     </td>
                     <td style={{ padding: '12px 14px' }}>
                       <div style={{ fontWeight: 600 }}>{o.produced_product_name}</div>

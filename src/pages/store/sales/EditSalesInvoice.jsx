@@ -149,7 +149,7 @@ function QuickAddBar({ onAdd, storeId }) {
                 <div>
                   <p className="text-sm font-medium text-text">{variant.name}</p>
                   <p className="text-xs text-text-muted">
-                    المتاح: {Number(variant.current_stock ?? 0).toLocaleString('ar-EG')} قطعة - {formatCurrency(variant.sale_price ?? 0)}
+                    المتاح: {Number(variant.current_stock ?? 0).toLocaleString('en-US')} قطعة - {formatCurrency(variant.sale_price ?? 0)}
                   </p>
                 </div>
                 <Plus className="h-4 w-4 shrink-0 text-primary" />
@@ -561,7 +561,7 @@ export default function EditSalesInvoice() {
                               placeholder="ابحث..."
                               renderOption={(item) => {
                                 const currentStock = Number(item.current_stock ?? 0);
-                                return `${item.name} - ${currentStock.toLocaleString('ar-EG')} قطعة`;
+                                return `${item.name} - ${currentStock.toLocaleString('en-US')} قطعة`;
                               }}
                               renderSelected={(item) => item.name}
                               error={errors.items?.[index]?.variant_id?.message}
@@ -574,10 +574,10 @@ export default function EditSalesInvoice() {
                                   }`}
                               >
                                 {isCurrentDeficit
-                                  ? `عجز حالي: ${Math.abs(stock).toLocaleString('ar-EG')} قطعة`
+                                  ? `عجز حالي: ${Math.abs(stock).toLocaleString('en-US')} قطعة`
                                   : invalidStock
-                                    ? `سيحدث عجز ${deficitQty.toLocaleString('ar-EG')} قطعة`
-                                    : `المتاح: ${stock.toLocaleString('ar-EG')} قطعة`}
+                                    ? `سيحدث عجز ${deficitQty.toLocaleString('en-US')} قطعة`
+                                    : `المتاح: ${stock.toLocaleString('en-US')} قطعة`}
                               </p>
                             ) : null}
                           </td>
@@ -681,7 +681,7 @@ export default function EditSalesInvoice() {
                             placeholder="ابحث..."
                             renderOption={(item) => {
                               const currentStock = Number(item.current_stock ?? 0);
-                              return `${item.name} - ${currentStock.toLocaleString('ar-EG')} قطعة`;
+                              return `${item.name} - ${currentStock.toLocaleString('en-US')} قطعة`;
                             }}
                             renderSelected={(item) => item.name}
                             error={errors.items?.[index]?.variant_id?.message}
@@ -694,10 +694,10 @@ export default function EditSalesInvoice() {
                                 }`}
                             >
                               {isCurrentDeficit
-                                ? `عجز حالي: ${Math.abs(stock).toLocaleString('ar-EG')} قطعة`
+                                ? `عجز حالي: ${Math.abs(stock).toLocaleString('en-US')} قطعة`
                                 : invalidStock
-                                  ? `سيحدث عجز ${deficitQty.toLocaleString('ar-EG')} قطعة`
-                                  : `المتاح: ${stock.toLocaleString('ar-EG')} قطعة`}
+                                  ? `سيحدث عجز ${deficitQty.toLocaleString('en-US')} قطعة`
+                                  : `المتاح: ${stock.toLocaleString('en-US')} قطعة`}
                             </p>
                           ) : null}
                         </div>
@@ -870,7 +870,7 @@ export default function EditSalesInvoice() {
                 return (
                   <div key={index} className="flex items-center justify-between text-sm">
                     <span className="text-amber-800">{variant?.name ?? `البند ${index + 1}`}</span>
-                    <span className="font-mono font-bold text-amber-700">عجز {Math.max(deficit, 0).toLocaleString('ar-EG')} قطعة</span>
+                    <span className="font-mono font-bold text-amber-700">عجز {Math.max(deficit, 0).toLocaleString('en-US')} قطعة</span>
                   </div>
                 );
               })}

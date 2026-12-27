@@ -257,7 +257,7 @@ export default function CreateSalesInvoice() {
                             const stock = Number(product?.current_stock ?? product?.stock ?? 0);
                             return (
                               <option key={product.id} value={product.id}>
-                                {product.name} — المخزون: {stock.toLocaleString('ar-EG')} وحدة
+                                {product.name} — المخزون: {stock.toLocaleString('en-US')} وحدة
                               </option>
                             );
                           })}
@@ -276,7 +276,7 @@ export default function CreateSalesInvoice() {
                           {...register(`items.${index}.quantity`)}
                           className={invalidStock ? 'border-red-500 focus-visible:ring-red-500' : ''}
                         />
-                        <p className="text-xs text-text-muted">المتاح: {currentStock.toLocaleString('ar-EG')} كيلو</p>
+                        <p className="text-xs text-text-muted">المتاح: {currentStock.toLocaleString('en-US')} كيلو</p>
                         {invalidStock ? <p className="text-xs text-danger">الكمية أكبر من المخزون المتاح</p> : null}
                         {errors.items?.[index]?.quantity ? (
                           <p className="text-xs text-danger">{errors.items[index].quantity.message}</p>

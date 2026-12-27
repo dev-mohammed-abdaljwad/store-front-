@@ -1,6 +1,6 @@
 export const formatCurrency = (amount) =>
-  new Intl.NumberFormat('ar-EG', {
-    minimumFractionDigits: 2,
+  new Intl.NumberFormat('en-US', {
+    minimumFractionDigits: 0,
     maximumFractionDigits: 2,
   }).format(Number(amount) || 0) + ' جنيه';
 
@@ -8,7 +8,7 @@ export const formatDate = (dateStr) => {
   if (!dateStr) return '—';
   const d = new Date(dateStr);
   if (!isFinite(d.getTime())) return '—';
-  return d.toLocaleDateString('ar-EG');
+  return d.toLocaleDateString('ar-EG-u-nu-latn');
 };
 
 export const getBalanceColor = (balance) => {

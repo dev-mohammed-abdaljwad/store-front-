@@ -584,7 +584,7 @@ export default function SalesInvoicesPage() {
       {
         key: 'customers_count',
         label: 'عدد العملاء',
-        render: (value) => <span>{(value ?? 0).toLocaleString('ar-EG')}</span>,
+        render: (value) => <span>{(value ?? 0).toLocaleString('en-US')}</span>,
       },
       {
         key: 'sales_amount',
@@ -619,7 +619,7 @@ export default function SalesInvoicesPage() {
     {
       key: 'quantity',
       label: 'الكمية',
-      render: (value) => Number(value ?? 0).toLocaleString('ar-EG'),
+      render: (value) => Number(value ?? 0).toLocaleString('en-US'),
     },
     {
       key: 'unit_price',
@@ -887,7 +887,7 @@ export default function SalesInvoicesPage() {
                             <span>{formatCurrency((Number(item?.quantity) || 0) * (Number(item?.unit_price) || 0))}</span>
                           </div>
                           <div className="flex justify-between text-text-muted">
-                            <span>الكمية: {Number(item?.quantity ?? 0).toLocaleString('ar-EG')}</span>
+                            <span>الكمية: {Number(item?.quantity ?? 0).toLocaleString('en-US')}</span>
                             <span>السعر: {formatCurrency(item?.unit_price ?? 0)}</span>
                           </div>
                         </div>
@@ -1248,7 +1248,7 @@ export default function SalesInvoicesPage() {
                       <div className="grid grid-cols-2 gap-2 text-sm">
                         <div className="text-text-muted">عدد العملاء:</div>
                         <div className="font-medium text-text text-left">
-                          {(rep.customers_count ?? 0).toLocaleString('ar-EG')}
+                          {(rep.customers_count ?? 0).toLocaleString('en-US')}
                         </div>
 
                         <div className="text-text-muted">إجمالي المبيعات:</div>
