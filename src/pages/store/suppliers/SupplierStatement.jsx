@@ -258,12 +258,15 @@ export default function SupplierStatement() {
       }
 
       const refType = String(item?.reference_type ?? item?.referenceType ?? '').toLowerCase();
+      const isReturnRow = isPurchaseReturnType(refType);
       const isPaymentRow =
         refType.includes('payment') || refType.includes('receipt') || refType.includes('supplier_payment');
 
-      const date = isPaymentRow
-        ? item?.payment_date ?? item?.transaction_date ?? item?.date ?? null
-        : item?.invoice_date ?? item?.date ?? item?.transaction_date ?? null;
+      const date = isReturnRow
+        ? item?.created_at ?? item?.transaction_date ?? item?.date ?? null
+        : isPaymentRow
+          ? item?.payment_date ?? item?.transaction_date ?? item?.date ?? null
+          : item?.invoice_date ?? item?.date ?? item?.transaction_date ?? null;
 
       return {
         id: item?.id ?? `row-${index}`,

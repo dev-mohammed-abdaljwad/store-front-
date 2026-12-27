@@ -115,7 +115,7 @@ export default function SalesReturnsTab() {
                     const totalAmount = toNumber(ret?.total_amount ?? ret?.total ?? ret?.amount);
                     const refundAmount = toNumber(ret?.refund_amount ?? ret?.cash_refund_amount);
                     const remainingAmount = toNumber(ret?.remaining_amount ?? ret?.remaining ?? totalAmount - refundAmount);
-                    const dateValue = ret?.date || ret?.return_date || ret?.created_at;
+                    const dateValue = ret?.created_at || ret?.return_date || ret?.date;
 
                     return (
                       <tr key={ret?.id || returnNumber} className="border-b border-border last:border-0 hover:bg-slate-50 transition-colors">
@@ -170,7 +170,7 @@ export default function SalesReturnsTab() {
                 const totalAmount = toNumber(ret?.total_amount ?? ret?.total ?? ret?.amount);
                 const refundAmount = toNumber(ret?.refund_amount ?? ret?.cash_refund_amount);
                 const remainingAmount = toNumber(ret?.remaining_amount ?? ret?.remaining ?? totalAmount - refundAmount);
-                const dateValue = ret?.date || ret?.return_date || ret?.created_at;
+                const dateValue = ret?.created_at || ret?.return_date || ret?.date;
 
                 return (
                   <div key={ret?.id || returnNumber} className="p-4 space-y-3 bg-white">
