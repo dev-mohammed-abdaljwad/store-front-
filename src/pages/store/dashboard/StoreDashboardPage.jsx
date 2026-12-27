@@ -26,8 +26,8 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { useNavigate } from 'react-router-dom';
-import { getCashBalance } from '../../../api/cash';
+import { Link, useNavigate } from 'react-router-dom';
+import { getCashBalance, getCashSummary } from '../../../api/cash';
 import { getCustomers } from '../../../api/customers';
 import { getInventoryDeficits } from '../../../api/inventory';
 import { getProducts } from '../../../api/products';
@@ -38,7 +38,7 @@ import LoadingSpinner from '../../../components/shared/LoadingSpinner';
 import PageHeader from '../../../components/shared/PageHeader';
 import StatusBadge from '../../../components/shared/StatusBadge';
 import { useAuthStore } from '../../../store/authStore';
-import { formatCurrency } from '../../../utils/formatters';
+import { formatCurrency, formatDate } from '../../../utils/formatters';
 
 const PIE_COLORS = ['#16A34A', '#0EA5E9', '#F59E0B', '#8B5CF6', '#EC4899', '#64748B'];
 
@@ -507,6 +507,15 @@ export default function StoreDashboardPage() {
     queryKey: ['dash-cash'],
     queryFn: getCashBalance,
   });
+
+  const cashSummaryQ = useQuery({
+    queryKey: ['cash-summary', 12],
+    queryFn: async () => {
+      const response = await getCashSummary({ months: 12 });
+      return response?.data?.data ?? response?.data ?? {};
+    },
+    retry: false,
+  });
   const salesTodayQ = useQuery({
     queryKey: ['dash-sales-today', today],
     queryFn: () => getSalesInvoices(1, { from: today, to: today, per_page: 100 }),
@@ -750,6 +759,54 @@ export default function StoreDashboardPage() {
       </div>
 
       {/* ── Collection summary cards ─────────────────────────────────────── */}
+      {cashSummaryQ.data?.overall ? (
+        <div className="mb-5 rounded-xl border border-blue-200 bg-white p-4 shadow-sm">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 className="text-sm font-bold text-slate-800">ملخص رصيد الخزنة التراكمي</h3>
+              {cashSummaryQ.data.overall.first_transaction_date && cashSummaryQ.data.overall.last_transaction_date ? (
+                <p className="text-[11px] text-slate-500">
+                  من تاريخ {formatDate(cashSummaryQ.data.overall.first_transaction_date)} حتى{' '}
+                  {formatDate(cashSummaryQ.data.overall.last_transaction_date)}
+                </p>
+              ) : null}
+            </div>
+            <Link
+              to="/store/cash"
+              className="text-xs font-semibold text-blue-600 hover:text-blue-700"
+            >
+              عرض تحليل الخزنة الكامل ←
+            </Link>
+          </div>
+          <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4 text-xs">
+            <div className="rounded-lg bg-slate-50 p-3">
+              <span className="text-slate-500">الرصيد الافتتاحي</span>
+              <p className="mt-1 font-mono text-sm font-bold text-slate-800">
+                {formatCurrency(cashSummaryQ.data.overall.opening_balance)}
+              </p>
+            </div>
+            <div className="rounded-lg bg-emerald-50 p-3">
+              <span className="text-emerald-700">+ إجمالي الوارد ({toNumber(cashSummaryQ.data.overall.in_count).toLocaleString('en-US')})</span>
+              <p className="mt-1 font-mono text-sm font-bold text-emerald-700">
+                {formatCurrency(cashSummaryQ.data.overall.total_in)}
+              </p>
+            </div>
+            <div className="rounded-lg bg-red-50 p-3">
+              <span className="text-red-700">- إجمالي المنصرف ({toNumber(cashSummaryQ.data.overall.out_count).toLocaleString('en-US')})</span>
+              <p className="mt-1 font-mono text-sm font-bold text-red-700">
+                {formatCurrency(cashSummaryQ.data.overall.total_out)}
+              </p>
+            </div>
+            <div className="rounded-lg bg-blue-600 p-3 text-white">
+              <span className="text-blue-100">= الرصيد الحالي</span>
+              <p className="mt-1 font-mono text-sm font-bold">
+                {formatCurrency(cashSummaryQ.data.overall.current_balance)}
+              </p>
+            </div>
+          </div>
+        </div>
+      ) : null}
+
       <div className="mb-5 grid grid-cols-1 md:grid-cols-3 gap-3">
         <div className="rounded-xl border border-teal-200 bg-white p-4">
           <div className="mb-1 flex items-center gap-2">

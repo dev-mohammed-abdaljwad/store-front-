@@ -25,6 +25,7 @@ import { Input } from '../../../components/ui/input';
 import { formatCurrency, formatDate } from '../../../utils/formatters';
 import { getReferenceTypeLabel } from '../../../utils/referenceTypeLabels';
 import CreateCashTransactionModal from './CreateCashTransactionModal';
+import CashSummarySection from './CashSummarySection';
 
 const OPENING_BALANCE_SET_KEY = 'cash_opening_balance_set';
 
@@ -113,6 +114,7 @@ export default function CashPage() {
       queryClient.invalidateQueries({ queryKey: ['cash-balance'] });
       queryClient.invalidateQueries({ queryKey: ['cash-daily-report'] });
       queryClient.invalidateQueries({ queryKey: ['cash-transactions'] });
+      queryClient.invalidateQueries({ queryKey: ['cash-summary'] });
     },
     onError: (error) => {
       const message =
@@ -142,6 +144,7 @@ export default function CashPage() {
       queryClient.invalidateQueries({ queryKey: ['cash-balance'] });
       queryClient.invalidateQueries({ queryKey: ['cash-daily-report'] });
       queryClient.invalidateQueries({ queryKey: ['cash-transactions'] });
+      queryClient.invalidateQueries({ queryKey: ['cash-summary'] });
     },
     onError: (error) => {
       const message =
@@ -335,6 +338,8 @@ export default function CashPage() {
         <StatsCard title="صادر اليوم (مصروفات)" value={formatCurrency(outToday)} icon={ArrowUpCircle} color="red" />
         <StatsCard title="صافي حركة اليوم" value={formatCurrency(netToday)} icon={Landmark} color={netToday >= 0 ? 'green' : 'amber'} />
       </div>
+
+      <CashSummarySection />
 
       {!hasOpeningBalance ? (
         <div className="mb-4 rounded-xl border border-amber-300 bg-amber-50 p-4 shadow-sm">
